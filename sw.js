@@ -1,4 +1,4 @@
-const V = 'estudos-v1';
+const V = 'estudos-v2';
 const ARQUIVOS = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest',
   'js/app.js', 'js/store.js', 'js/ui.js', 'js/ai.js',
@@ -18,10 +18,22 @@ self.addEventListener('activate', e => {
   );
 });
 
-// Rede primeiro (pega atualizações); se estiver offline, usa o cache.
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
-  if (r.method !== 'GET' || u.origin !== location.origin) return;
+  if (r.method !== 'GET') return;
+
+  // Fontes do Google: cache primeiro (ficam disponíveis offline depois da 1ª vez)
+  if (/(^|\.)fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) {
+    e.respondWith(
+      caches.open(V).then(c => c.match(r).then(m => m ||
+        fetch(r).then(res => { c.put(r, res.clone()); return res; }).catch(() => Response.error())))
+    );
+    return;
+  }
+
+  if (u.origin !== location.origin) return;
+
+  // Arquivos do app: rede primeiro (pega atualizações); offline usa o cache
   e.respondWith(
     fetch(r)
       .then(res => { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); return res; })
