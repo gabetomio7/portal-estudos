@@ -3,6 +3,7 @@ import * as musica from './music.js';
 import * as ingles from './english.js';
 import * as biblia from './bible.js';
 import { fmt, esc } from './ui.js';
+import { provedor } from './ai.js';
 
 const rotas = { musica, ingles, biblia };
 const SUB = { musica: 'Campo harmônico e ouvido', ingles: 'Seu nível, prática focada', biblia: 'Temas e personagens' };
@@ -99,9 +100,13 @@ function ajustes() {
     <label>Token de acesso (fine-grained)</label><input id="ghToken" class="inp" type="password" value="${esc(c.ghToken || '')}" autocapitalize="off">
     <p class="mut">O token fica só neste aparelho, nunca no código nem no JSON.</p></div>
   <div class="box"><h3>IA (exercícios de inglês e estudo bíblico)</h3>
-    <label>Chave da API da Anthropic</label><input id="apiKey" class="inp" type="password" value="${esc(c.apiKey || '')}" placeholder="sk-ant-..." autocapitalize="off">
-    <label>Modelo</label><input id="modelo" class="inp" value="${esc(c.modelo || 'claude-sonnet-5-5')}" autocapitalize="off">
-    <p class="mut">Opcional. Fica só neste aparelho. A IA é cobrada por uso: defina um limite de gasto no console da Anthropic.</p></div>
+    <label>Provedor</label>
+    <select id="provedor" class="inp"><option value="groq" ${provedor() === 'groq' ? 'selected' : ''}>Groq (gratuito)</option><option value="anthropic" ${provedor() === 'anthropic' ? 'selected' : ''}>Anthropic (pago)</option></select>
+    <label>Chave da Groq (crie em console.groq.com/keys)</label><input id="groqKey" class="inp" type="password" value="${esc(c.groqKey || '')}" placeholder="gsk_..." autocapitalize="off">
+    <label>Modelo da Groq</label><input id="groqModelo" class="inp" value="${esc(c.groqModelo || 'llama-3.3-70b-versatile')}" autocapitalize="off">
+    <label>Chave da Anthropic (opcional)</label><input id="apiKey" class="inp" type="password" value="${esc(c.apiKey || '')}" placeholder="sk-ant-..." autocapitalize="off">
+    <label>Modelo da Anthropic</label><input id="modelo" class="inp" value="${esc(c.modelo || 'claude-sonnet-5-5')}" autocapitalize="off">
+    <p class="mut">As chaves ficam só neste aparelho. O plano gratuito da Groq tem limite de uso por minuto e por dia.</p></div>
   <div class="chips"><button class="btn pri" data-salvar="1">Salvar neste aparelho</button><button class="btn" data-sync="1">🔄 Sincronizar agora</button></div>
   <p id="msg" class="mut"></p><p id="sync" class="mut">${esc(S.statusSync.msg)}</p>
   <div class="box"><h3>Backup</h3><div class="chips"><button class="btn" data-exp="1">⬇️ Baixar progresso.json</button>
@@ -117,7 +122,7 @@ app.onclick = async e => {
     S.setMinimo(m, Math.max(5, v)); $('#min-' + m).textContent = S.minimo(m);
   } else if (d.salvar) {
     const v = id => ($('#' + id).value || '').trim();
-    S.salvarCfg({ ghRepo: v('ghRepo'), ghBranch: v('ghBranch') || 'main', ghArquivo: v('ghArquivo') || 'progresso.json', ghToken: v('ghToken'), apiKey: v('apiKey'), modelo: v('modelo') });
+    S.salvarCfg({ ghRepo: v('ghRepo'), ghBranch: v('ghBranch') || 'main', ghArquivo: v('ghArquivo') || 'progresso.json', ghToken: v('ghToken'), provedor: v('provedor'), groqKey: v('groqKey'), groqModelo: v('groqModelo') || 'llama-3.3-70b-versatile', apiKey: v('apiKey'), modelo: v('modelo') });
     msg('Salvo neste aparelho ✓');
   } else if (d.sync) {
     try { await S.sincronizar(); msg('Tudo certo ✓'); } catch (err) { msg(err.message); }
