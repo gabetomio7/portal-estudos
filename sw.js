@@ -1,8 +1,8 @@
-const V = 'estudos-v2';
+const V = 'estudos-v3';
 const ARQUIVOS = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest',
   'js/app.js', 'js/store.js', 'js/ui.js', 'js/ai.js',
-  'js/music.js', 'js/english.js', 'js/english-data.js', 'js/bible.js',
+  'js/music.js', 'js/music-data.js', 'js/english.js', 'js/english-data.js', 'js/bible.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];
 

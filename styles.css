@@ -134,3 +134,29 @@ label{display:block;font-size:.9rem;color:var(--mut);margin-top:10px}
 .user{background:var(--s2);border-radius:14px;padding:10px 14px;color:var(--mut);margin:14px 0}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- Mapa e músicas (blocos coloridos por função) ---------- */
+.bl{font:inherit;color:#0f172a;border:0;border-radius:18px;padding:10px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:1px;position:relative;min-width:74px}
+.bl small{font-weight:800;opacity:.55;font-size:.95rem}
+.bl b{font-size:1.45rem;line-height:1.1;letter-spacing:-.02em}
+.bl span{font-size:.85rem;font-weight:600;opacity:.75}
+.bl em{font-style:normal;font-size:2rem;line-height:1.3}
+.bl.fT{background:var(--ok)}.bl.fS{background:var(--mus)}.bl.fD{background:var(--bad)}
+.bl.oculto{background:var(--s2);color:var(--mut);border:2px dashed var(--line)}
+.bl.atual{outline:3px solid var(--tx);outline-offset:3px}
+button.bl{cursor:pointer}button.bl:active{transform:scale(.96)}
+.mapa{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:14px 0}
+@media(max-width:700px){.mapa{grid-template-columns:repeat(4,1fr)}}
+.trilha-acordes{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(80px,1fr);gap:10px;overflow-x:auto;padding:36px 6px 10px;margin:4px 0 8px}
+.col{display:flex;flex-direction:column;gap:4px;text-align:center}
+.ponteiro{position:absolute;top:-34px;left:50%;transform:translateX(-50%);font-size:1.8rem;text-decoration:none;animation:bate .6s ease-in-out infinite alternate}
+@keyframes bate{to{transform:translateX(-50%) translateY(-7px)}}
+.legenda{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.legenda span{font-weight:700;color:#0f172a;border-radius:8px;padding:4px 12px;font-size:.95rem}
+.legenda .fT{background:var(--ok)}.legenda .fS{background:var(--mus)}.legenda .fD{background:var(--bad)}
+.grande{font-size:2rem;font-weight:800;text-align:center;margin:10px 0}
+.grande.fT{color:var(--ok)}.grande.fS{color:var(--mus)}.grande.fD{color:var(--bad)}
+.marca{font-size:1.2rem;font-weight:800}.marca.ok{color:var(--ok)}.marca.no{color:var(--bad)}
+.opc.sel{border-color:var(--tx);background:var(--s3)}
+.opc[disabled]{opacity:.55}.opc.sel[disabled]{opacity:1}
+select.inp{appearance:auto}
